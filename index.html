@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>否儿哟 · 个人主页</title>
-  <meta name="description" content="否儿哟的个人主页 —— B站游戏主播、独立开发者，HMD Launcher 作者。">
+  <title>HMD Launcher · 面向 Horizon 的第三方开源启动器</title>
+  <meta name="description" content="HMD Launcher v1.1.0 —— 支持正版 / 离线 / LittleSkin 登录、3D 皮肤预览、hmod 搜索下载与往期版本下载的 Horizon 第三方开源启动器。">
   <meta name="theme-color" content="#070b15">
-  <meta property="og:title" content="否儿哟 · 个人主页">
-  <meta property="og:description" content="B站游戏主播、独立开发者，HMD Launcher 作者。">
+  <meta property="og:title" content="HMD Launcher · 面向 Horizon 的第三方开源启动器">
+  <meta property="og:description" content="一个更顺手的 Horizon 启动器：多种登录方式、3D 皮肤预览、hmod 搜索下载、往期版本下载。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://four-u0321.github.io/">
   <link rel="canonical" href="https://four-u0321.github.io/">
@@ -1379,6 +1379,66 @@
       }
       .js .reveal { opacity: 1; transform: none; }
     }
+  
+    /* ---------- Launcher site additions ---------- */
+    .inline-link {
+      color: #99f6e4;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.2s ease;
+    }
+    .inline-link:hover { border-color: #99f6e4; }
+    .info-icon .step-index {
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+    }
+    .info-card:nth-child(4) .info-icon {
+      background: rgba(96, 165, 250, 0.09);
+      border-color: rgba(96, 165, 250, 0.2);
+      color: #93c5fd;
+    }
+    .info-card:nth-child(5) .info-icon {
+      background: rgba(45, 212, 191, 0.08);
+      border-color: rgba(45, 212, 191, 0.18);
+      color: #5eead4;
+    }
+    .changelog-cards .info-card { padding: 17px 22px; }
+    .changelog-cards .info-card p { line-height: 1.65; }
+    .release-points {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .release-points li {
+      position: relative;
+      padding-left: 22px;
+      color: #a9b9d2;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .release-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .support-line {
+      margin: 20px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .support-line .copy-btn { vertical-align: middle; margin-left: 2px; }
+    @media (max-width: 680px) {
+      .changelog-cards .info-card { padding: 17px 19px; }
+    }
   </style>
 </head>
 <body>
@@ -1390,25 +1450,26 @@
   </div>
 
   <header class="site-header" id="siteHeader">
-    <a class="brand" href="#home" aria-label="否儿哟 个人主页">
-      <span class="brand-mark" aria-hidden="true">否</span>
+    <a class="brand" href="#home" aria-label="HMD Launcher 首页">
+      <span class="brand-mark" aria-hidden="true">H</span>
       <span class="brand-text">
-        <strong>否儿哟</strong>
-        <small>FOUR-U0321</small>
+        <strong>HMD Launcher</strong>
+        <small>FOR HORIZON</small>
       </span>
     </a>
     <nav class="nav" id="nav" aria-label="主导航">
       <a href="#home" class="active">首页</a>
-      <a href="#project">作品</a>
-      <a href="#about">关于</a>
+      <a href="#features">功能</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#download">下载</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-btn" href="https://github.com/Four-u0321" target="_blank" rel="noopener" aria-label="GitHub 主页">
+      <a class="icon-btn" href="https://github.com/Four-u0321/HMD-Launcher" target="_blank" rel="noopener" aria-label="GitHub 仓库">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
       </a>
-      <a class="btn btn-ghost btn-sm" href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 3 3 4m5-4-3 4"/><path d="M9.5 12v2.5M14.5 12v2.5"/></svg>
-        B站主页
+      <a class="btn btn-primary btn-sm" href="https://github.com/Four-u0321/HMD-Launcher/releases/download/v1.1.0/HMD-Launcher-v1.1.0-win-x64.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+        下载 v1.1.0
       </a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav">
         <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1421,23 +1482,23 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>B站游戏主播 · 独立开发者</div>
-          <h1>嗨，我是<br><span class="gradient-text">否儿哟</span>。</h1>
-          <p>平时在 B 站直播《无畏契约》和《我的世界》，也会写一些自己用得上的小工具。最近在打磨的作品是 <strong>HMD Launcher</strong> —— 一个面向 Horizon 的第三方启动器。</p>
+          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>v1.1.0 正式版 · 开源免费</div>
+          <h1>一个更顺手的<br><span class="gradient-text">Horizon 启动器。</span></h1>
+          <p>HMD Launcher 面向 Horizon 打造：整合正版、离线与 LittleSkin 登录，支持实时 3D 皮肤预览、hmod 搜索下载和往期版本下载，并准备了国内加速镜像。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#project">
-              看看我的作品
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <a class="btn btn-primary" href="https://github.com/Four-u0321/HMD-Launcher/releases/download/v1.1.0/HMD-Launcher-v1.1.0-win-x64.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+              下载 v1.1.0
             </a>
-            <a class="btn btn-ghost" href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 3 3 4m5-4-3 4"/><path d="M9.5 12v2.5M14.5 12v2.5"/></svg>
-              去 B 站看看
+            <a class="btn btn-ghost" href="https://github.com/Four-u0321/HMD-Launcher" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              查看源代码
             </a>
           </div>
-          <div class="hero-tags" aria-label="个人标签">
-            <span class="tag">《无畏契约》暮蝶玩家</span>
-            <span class="tag">《我的世界》</span>
-            <span class="tag">HMD Launcher 作者</span>
+          <div class="hero-tags" aria-label="项目特性">
+            <span class="tag">Windows 7 SP1+ x64</span>
+            <span class="tag">单文件 · 无需 .NET</span>
+            <span class="tag">非官方粉丝作品</span>
           </div>
         </div>
 
@@ -1515,13 +1576,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
             国内镜像加速
           </div>
-          <div class="float-chip chip-3">v1.1.0 已发布</div>
         </div>
       </div>
 
       <div class="container">
         <div class="stats-strip reveal" aria-label="项目数据">
-          <div class="stat"><b>v1.1.0</b><span>最新版本</span></div>
+          <div class="stat"><b>v1.1.0</b><span>最新正式版本</span></div>
           <div class="stat"><b>600+</b><span>hmod 目录索引</span></div>
           <div class="stat"><b>200+</b><span>往期版本可选</span></div>
           <div class="stat"><b>Win 7+</b><span>兼容系统</span></div>
@@ -1529,44 +1589,175 @@
       </div>
     </section>
 
-    <!-- Project -->
-    <section class="section" id="project">
+    <!-- Features -->
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
-          <div class="kicker">Featured Project / 01</div>
-          <h2>我正在做的作品</h2>
-          <p class="section-desc">不只是“能启动游戏”。从登录、皮肤预览到模组与版本下载，把常用功能收进一个更顺手的窗口里。</p>
+          <div class="kicker">Features / 01</div>
+          <h2>需要的能力，都在一个窗口里</h2>
+          <p class="section-desc">从登录到启动，从皮肤到模组和版本下载，把 Horizon 常用功能做得更顺手。</p>
         </div>
 
         <div class="project-panel reveal">
-          <div class="project-top">
+          <div class="features">
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6.5v5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5v-5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h4>三种登录方式</h4>
+              <p>正版账户交给官方启动器验证，也支持离线登录与 LittleSkin / Yggdrasil 第三方登录，皮肤与 UUID 自动同步。</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3Z"/><path d="M12 12 4.5 7.5M12 12l7.5-4.5M12 12v9"/></svg>
+              </div>
+              <h4>3D 皮肤预览</h4>
+              <p>GDI+ 实时渲染，支持 64×64 与 64×32 皮肤、Classic 与 Slim 模型，可拖动旋转、滚轮缩放查看细节，不依赖独立显卡。</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>
+              </div>
+              <h4>全新界面布局</h4>
+              <p>顶部导航栏切换首页、账户、下载安装与设置；左侧集中登录方式与皮肤预览，右下角启动坞随时可以开始游戏。</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>
+              </div>
+              <h4>hmod 搜索下载</h4>
+              <p>内置 600+ 官方目录，可按名称、ID、简介或作者搜索并排序，自动限定兼容 26.4.1，下载后写入模组目录并自动启用。</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+              </div>
+              <h4>往期版本下载</h4>
+              <p>收录 200+ 历史版本，可按发布类型与版本号筛选，支持自定义保存目录，并提供国内加速镜像与 SHA-256 校验。</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              </div>
+              <h4>国内网络友好</h4>
+              <p>下载链路支持国内镜像与自动切换，内置内存上限设置，兼容 Windows 7 SP1 x64，低配机器也能流畅运行。</p>
+            </article>
+          </div>
+
+          <div class="update-strip">
+            <span class="label">版本特性</span>
+            <span>Windows x64 单文件</span>
+            <span>自包含运行环境</span>
+            <span>开源免费</span>
+            <span>国内镜像加速</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Release Notes / 02</div>
+          <h2>v1.1.0 更新内容</h2>
+          <p class="section-desc">在 v1.0.0 的基础上，这一版带来了全新界面、3D 皮肤预览，以及下载中心的两项重要升级。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-quote reveal">
             <div>
-              <div class="kicker">HMD LAUNCHER</div>
+              <blockquote>全新界面，<br><em>更完整的下载中心。</em></blockquote>
+              <p class="bio">导航栏移至顶部，左侧固定登录方式与 3D 皮肤预览，右下角启动坞随时可以开始游戏。没有花哨的改动，都是为了让日常使用更顺手。</p>
+              <ul class="release-points">
+                <li>顶部导航 + 左侧登录与预览 + 右下角启动坞</li>
+                <li>GDI+ 实时 3D 皮肤预览，低配电脑也能流畅显示</li>
+                <li>hmod 搜索下载与 200+ 往期版本下载</li>
+              </ul>
+            </div>
+            <div class="signature">
+              <div class="signature-name"><span class="line" aria-hidden="true"></span>v1.1.0 · 正式版</div>
+              <div class="social-row">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Four-u0321/HMD-Launcher/releases/download/v1.1.0/HMD-Launcher-v1.1.0-win-x64.exe">下载新版</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Four-u0321/HMD-Launcher/releases/tag/v1.1.0" target="_blank" rel="noopener">完整发布说明</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cards changelog-cards">
+            <article class="info-card reveal">
+              <div class="info-icon" aria-hidden="true"><span class="step-index">01</span></div>
+              <div>
+                <h3>全新界面布局</h3>
+                <p>导航栏移到窗口顶部，包含首页、账户、下载安装、设置四个页面；左侧固定显示登录方式与 3D 皮肤预览，启动按钮固定在右下角启动坞。</p>
+              </div>
+            </article>
+
+            <article class="info-card reveal reveal-delay-1">
+              <div class="info-icon" aria-hidden="true"><span class="step-index">02</span></div>
+              <div>
+                <h3>3D 皮肤预览</h3>
+                <p>左侧新增实时 3D 皮肤预览，使用 GDI+ 实现，不依赖独立显卡；支持 64×64 / 64×32、Classic / Slim，可拖动旋转与滚轮缩放。</p>
+              </div>
+            </article>
+
+            <article class="info-card reveal reveal-delay-2">
+              <div class="info-icon" aria-hidden="true"><span class="step-index">03</span></div>
+              <div>
+                <h3>修复 LittleSkin 登录失败</h3>
+                <p>修复账号密码正确却提示「账号或密码错误」的问题，LittleSkin / Yggdrasil 第三方登录可正常登录并获取角色皮肤与 UUID。</p>
+              </div>
+            </article>
+
+            <article class="info-card reveal">
+              <div class="info-icon" aria-hidden="true"><span class="step-index">04</span></div>
+              <div>
+                <h3>hmod 搜索下载</h3>
+                <p>读取 Horizon 官方目录（600+ 内容 Mod / 原生 Mod），支持搜索排序、仅兼容 26.4.1、选择历史版本、国内镜像与 SHA-256 校验，安装后自动写入并启用。</p>
+              </div>
+            </article>
+
+            <article class="info-card reveal reveal-delay-1">
+              <div class="info-icon" aria-hidden="true"><span class="step-index">05</span></div>
+              <div>
+                <h3>往期版本下载</h3>
+                <p>收录启动器 0.2.0 至今与早期游戏本体共 200+ 个历史 Windows 版本，支持按类型与版本号筛选，国内镜像 + SHA-256 校验，可自定义保存目录。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="project-panel reveal">
+          <div class="project-top" style="margin-bottom:0">
+            <div>
+              <div class="kicker">Download / 03</div>
               <div class="project-title-row">
                 <div class="project-logo" aria-hidden="true">H</div>
-                <h3>HMD Launcher</h3>
+                <h3>获取 HMD Launcher</h3>
               </div>
-              <p class="project-lead">面向 Horizon 的第三方开源启动器。支持正版（官方启动器）、离线与 LittleSkin 登录，内置 3D 皮肤预览、hmod 搜索下载与往期版本下载，并针对国内网络准备了加速镜像。</p>
+              <p class="project-lead">HMD Launcher v1.1.0 现已发布。Windows x64 单文件版本，自包含运行环境，下载后双击即可使用；继续兼容 Windows 7 SP1 x64 及以上系统。</p>
               <div class="project-meta">
-                <span class="meta-pill">C# / .NET 6</span>
                 <span class="meta-pill">Windows x64 单文件</span>
-                <span class="meta-pill">开源</span>
+                <span class="meta-pill">约 60.9 MB</span>
+                <span class="meta-pill">开源免费</span>
                 <span class="meta-pill">非官方粉丝作品</span>
               </div>
               <div class="project-actions">
-                <a class="btn btn-primary" href="https://github.com/Four-u0321/HMD-Launcher/releases/download/v1.1.0/HMD-Launcher-v1.1.0-win-x64.exe">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-                  下载 v1.1.0
-                </a>
                 <a class="btn btn-ghost" href="https://github.com/Four-u0321/HMD-Launcher" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                  查看源码
+                  查看源代码
                 </a>
                 <a class="btn btn-ghost" href="https://github.com/Four-u0321/HMD-Launcher/releases/tag/v1.1.0" target="_blank" rel="noopener">
                   发布说明
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </a>
               </div>
+              <p class="support-line">作者：否儿哟 · <a class="inline-link" href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">B站主页</a> · 粉丝群 1070539712 <button class="copy-btn" id="copyFan" type="button" data-copy="1070539712"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制群号</span></button></p>
             </div>
 
             <aside class="download-card" aria-label="最新版本下载">
@@ -1595,129 +1786,6 @@
               <p class="download-note">免费 · 开源 · 从 GitHub Releases 获取最新版本</p>
             </aside>
           </div>
-
-          <div class="features">
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6.5v5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5v-5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
-              <h4>三种登录方式</h4>
-              <p>正版账户交给官方启动器验证，也支持离线登录与 LittleSkin / Yggdrasil 第三方登录，皮肤与 UUID 自动同步。</p>
-            </article>
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3Z"/><path d="M12 12 4.5 7.5M12 12l7.5-4.5M12 12v9"/></svg>
-              </div>
-              <h4>3D 皮肤预览</h4>
-              <p>GDI+ 实时渲染，支持 64×64 与 64×32 皮肤、Classic 与 Slim 模型，可拖动旋转、滚轮缩放查看细节。</p>
-            </article>
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>
-              </div>
-              <h4>全新界面布局</h4>
-              <p>顶部导航栏切换首页、账户、下载安装与设置；左侧集中登录方式与皮肤预览，右下角固定启动按钮。</p>
-            </article>
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>
-              </div>
-              <h4>hmod 搜索下载</h4>
-              <p>内置 600+ 官方目录，可按名称、ID、简介或作者搜索并排序，自动限定兼容 26.4.1，下载后写入模组目录并启用。</p>
-            </article>
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-              </div>
-              <h4>往期版本下载</h4>
-              <p>收录 200+ 历史版本，可按发布类型与版本号筛选，支持自定义保存目录，并提供国内加速镜像与 SHA-256 校验。</p>
-            </article>
-            <article class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
-              </div>
-              <h4>国内网络友好</h4>
-              <p>下载链路支持国内镜像与自动切换，内置内存上限设置，兼容 Windows 7 SP1 x64，低配机器也能流畅运行。</p>
-            </article>
-          </div>
-
-          <div class="update-strip">
-            <span class="label">v1.1.0 更新</span>
-            <span>顶部导航 + 新布局</span>
-            <span>3D 皮肤预览</span>
-            <span>LittleSkin 登录修复</span>
-            <span>hmod 搜索下载</span>
-            <span>往期版本下载</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">About Me / 02</div>
-          <h2>关于我</h2>
-          <p class="section-desc">游戏、直播、写代码，都是因为觉得好玩。把脑海里的想法一点点做成能运行的东西，本身就是件很有意思的事。</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-quote reveal">
-            <div>
-              <blockquote>把喜欢的事，<br><em>做得再认真一点。</em></blockquote>
-              <p class="bio">我是否儿哟，一名 B 站游戏主播，也是喜欢折腾各种工具的独立开发者。HMD Launcher 起初只是为了让自己和朋友用得更顺手，后来慢慢做成了一个完整的小项目。</p>
-            </div>
-            <div class="signature">
-              <div class="signature-name"><span class="line" aria-hidden="true"></span>否儿哟 · Four-u0321</div>
-              <div class="social-row">
-                <a class="btn btn-primary btn-sm" href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 3 3 4m5-4-3 4"/><path d="M9.5 12v2.5M14.5 12v2.5"/></svg>
-                  B站主页
-                </a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Four-u0321" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-cards">
-            <article class="info-card reveal">
-              <div class="info-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="5"/><path d="M7 11v4M5 13h4M16 12h.01M19 14h.01"/></svg>
-              </div>
-              <div>
-                <h3>直播与游戏</h3>
-                <p>主玩《无畏契约》（暮蝶）和《我的世界》，也喜欢尝试各种单机与联机游戏。平时会在 B 站直播，欢迎来 <a class="inline-link" href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">否儿哟</a> 的主页看看。</p>
-              </div>
-            </article>
-
-            <article class="info-card reveal reveal-delay-1">
-              <div class="info-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
-              </div>
-              <div>
-                <h3>正在做的事</h3>
-                <p>维护 HMD Launcher，持续打磨界面、下载线路与使用体验；也会折腾 Minecraft 模组和一些让自己用起来更顺手的小工具。</p>
-              </div>
-            </article>
-
-            <article class="info-card reveal reveal-delay-2">
-              <div class="info-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div>
-                <h3>找到我</h3>
-                <p>有问题、想法，或者只是想一起打游戏，都可以来粉丝群找我。</p>
-                <div class="fan-row">
-                  <span class="fan-number">群号 1070539712</span>
-                  <button class="copy-btn" id="copyFan" type="button" data-copy="1070539712">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>复制群号</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
         </div>
       </div>
     </section>
@@ -1727,27 +1795,28 @@
     <div class="container">
       <div class="footer-main">
         <a class="footer-brand" href="#home">
-          <span class="brand-mark" aria-hidden="true">否</span>
-          否儿哟 · Four-u0321
+          <span class="brand-mark" aria-hidden="true">H</span>
+          HMD Launcher · for Horizon
         </a>
         <nav class="footer-links" aria-label="页脚导航">
           <a href="#home">首页</a>
-          <a href="#project">作品</a>
-          <a href="#about">关于</a>
-          <a href="https://github.com/Four-u0321" target="_blank" rel="noopener">GitHub</a>
+          <a href="#features">功能</a>
+          <a href="#changelog">更新日志</a>
+          <a href="#download">下载</a>
+          <a href="https://github.com/Four-u0321/HMD-Launcher" target="_blank" rel="noopener">GitHub</a>
           <a href="https://space.bilibili.com/585915065/" target="_blank" rel="noopener">B站</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> 否儿哟 · 本站由 GitHub Pages 托管</p>
-        <p>HMD Launcher 为非官方粉丝作品，与 Horizon 官方、Mojang Studios、Microsoft 均无关联。</p>
+        <p>© <span id="year">2026</span> HMD Launcher · 作者：否儿哟 · 本站由 GitHub Pages 托管</p>
+        <p>非官方粉丝作品，与 Horizon 官方、Mojang Studios、Microsoft 均无关联。</p>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+<script>
     (function () {
       var header = document.getElementById('siteHeader');
       var nav = document.getElementById('nav');
