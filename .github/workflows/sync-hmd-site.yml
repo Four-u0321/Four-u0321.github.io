@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p site
-          curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/site.tar.gz" "https://envs.sh/ntdyjfbJ.gz"
+          curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/site.tar.gz" "https://envs.sh/JIhFg4YF.gz"
           tar -xzf "$RUNNER_TEMP/site.tar.gz" -C site
           test -s site/index.html
           python3 - <<'PY'
@@ -44,7 +44,7 @@ jobs:
               pass
           content = base64.b64encode(open('site/index.html', 'rb').read()).decode('ascii')
           payload = {
-              'message': 'site: 更新 HMD Launcher 官网至 v1.2.0',
+              'message': 'site: 更新 HMD Launcher 官网至 v1.2.1',
               'content': content,
               'branch': 'main',
           }
